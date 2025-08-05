@@ -1,18 +1,8 @@
 import './OrdersPage.css';
 import { Header } from '../components/Header';
 import BuyAgainIcon from '../assets/images/icons/buy-again.png';
-import axios from 'axios';
-import { useEffect, useState } from 'react';
 
-export function OrdersPage() {
-  const [cart,setCart] = useState([]);
-
-  useEffect(()=>{
-    axios.get('/api/cart-items')
-    .then((response)=>{
-      setCart(response.data);
-    });
-  },[]);
+export function OrdersPage({cart}) {
 
   return (
     <>

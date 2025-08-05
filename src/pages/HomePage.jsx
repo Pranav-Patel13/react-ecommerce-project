@@ -4,10 +4,9 @@ import './HomePage.css';
 import { Header } from '../components/Header';
 import Checkmart from '../assets/images/icons/checkmark.png'
 
-export function HomePage() {
+export function HomePage({cart}) {
 
   const [products, setProducts] = useState([]);
-  const [cart , setCart] = useState([]);
 
   // fetch('http://localhost:3000/api/products')
   //   // .then((response)=>{
@@ -26,11 +25,6 @@ export function HomePage() {
       .then((response)=>{
         // console.log(response.data);
         setProducts(response.data);
-      });
-
-    axios.get('/api/cart-items')
-      .then((response)=>{
-        setCart(response.data);
       });
   },[]);
 
