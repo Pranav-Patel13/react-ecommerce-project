@@ -1,15 +1,26 @@
 import './OrdersPage.css';
 import { Header } from '../components/Header';
 import BuyAgainIcon from '../assets/images/icons/buy-again.png';
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 
 export function OrdersPage() {
+  const [cart,setCart] = useState([]);
+
+  useEffect(()=>{
+    axios.get('/api/cart-items')
+    .then((response)=>{
+      setCart(response.data);
+    });
+  },[]);
+
   return (
     <>
       <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
 
       <title>Orders</title>
 
-      <Header />
+      <Header cart={cart} />
 
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
