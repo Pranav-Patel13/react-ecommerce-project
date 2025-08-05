@@ -1,10 +1,12 @@
 import axios from 'axios';
+import { useEffect, useState } from 'react';
 import './HomePage.css';
 import { Header } from '../components/Header';
 import Checkmart from '../assets/images/icons/checkmark.png'
-import { products } from '../../starting-code/data/products';
 
 export function HomePage() {
+
+  const [products, setProducts] = useState([]);
 
   // fetch('http://localhost:3000/api/products')
   //   // .then((response)=>{
@@ -18,11 +20,14 @@ export function HomePage() {
   //     console.log(data);
   //   });
 
-  axios.get('http://localhost:3000/api/products')
-    .then((response)=>{
-      console.log(response.data);
-      
-    });
+  useEffect(()=>{
+    axios.get('http://localhost:3000/api/products')
+      .then((response)=>{
+        // console.log(response.data);
+        setProducts(response.data);
+      });
+  },[]);
+
 
   return (
     <>
