@@ -1,11 +1,18 @@
-import { Header } from "../components/Header";
+// From lesson 6 exercise solutions.
+import { Header } from '../components/Header';
+import './NotFoundPage.css';
 
-export function NotFoundPage({ cart }){
-  return(
+export function NotFoundPage({cart}) {
+  return (
     <>
+      <title>404 Page Not Found</title>
+      <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
+
       <Header cart={cart} />
-      <h1>404 Page Not Found</h1>
-      <h1>404 Page not found</h1>
+
+      <div className="not-found-message">
+        Page not found
+      </div>
     </>
   );
 }

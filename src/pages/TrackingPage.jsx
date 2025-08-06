@@ -22,7 +22,20 @@ export function TrackingPage({ cart }) {
   const orderProduct = orderData.products.find((orderProduct) => {
     return orderProduct.productId === productId;
   });
+
+  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs - orderData.orderTimeMs;
+  const timePassedMs = dayjs().valueOf() - orderData.orderTimeMs;
   
+  let deliveryPercent = (((timePassedMs / totalDeliveryTimeMs) * 100)/100)-90;
+  
+  if (deliveryPercent > 100) {
+    deliveryPercent = 100;
+  }
+
+  const isPreparing = deliveryPercent < 33;
+  const isShipped = deliveryPercent >= 33 && deliveryPercent < 100;
+  const isDelivered = deliveryPercent === 100;
+
   return (
     <Fragment key={orderData.id}>
       <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
@@ -37,7 +50,8 @@ export function TrackingPage({ cart }) {
           </Link>
 
           <div className="delivery-date">
-            Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM, DD')}
+            {deliveryPercent >= 100 ? 'Delivered on ' : 'Arriving on '}
+            {dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
           </div>
 
           <div className="product-info">
@@ -51,19 +65,21 @@ export function TrackingPage({ cart }) {
           <img className="product-image" src={orderProduct.product.image} />
 
           <div className="progress-labels-container">
-            <div className="progress-label">
+            <div className={`progress-label ${isPreparing && 'current-status'}`}>
               Preparing
             </div>
-            <div className="progress-label current-status">
+            <div className={`progress-label ${isShipped && 'current-status'}`}>
               Shipped
             </div>
-            <div className="progress-label">
+            <div className={`progress-label ${isDelivered && 'current-status'}`}>
               Delivered
             </div>
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div className="progress-bar" style={{
+              width: `${deliveryPercent}%`
+            }}></div>
           </div>
         </div>
       </div>
