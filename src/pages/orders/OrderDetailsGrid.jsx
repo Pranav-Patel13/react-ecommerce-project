@@ -1,8 +1,10 @@
 import dayjs from "dayjs";
 import BuyAgainIcon from '../../assets/images/icons/buy-again.png';
 import { Fragment } from "react";
+import { Link } from "react-router";
 
 export function OrderDetailsGrid({order}) {
+  let orderId = order.id;
   return (
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
@@ -29,11 +31,11 @@ export function OrderDetailsGrid({order}) {
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to={`/tracking/${orderId}/${orderProduct.productId}`}>
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </Fragment>
         );
