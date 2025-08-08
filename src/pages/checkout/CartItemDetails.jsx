@@ -28,7 +28,6 @@ export function CartItemDetails({ cartItem, loadCart }) {
     setUpdatedQuantity(Number(event.target.value));
   }
   const saveCartItemUsingKey = async(event)=>{
-    console.log(event.key);
     
     if (event.key === 'Enter') {
       setShowUpdate(true);
