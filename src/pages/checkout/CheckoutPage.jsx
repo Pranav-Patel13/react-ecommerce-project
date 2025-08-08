@@ -23,7 +23,6 @@ export function CheckoutPage({ cart, loadCart }) {
 
   return (
     <>
-
       <link rel="icon" type="image/svg+xml" href="cart-favicon.png" />
       <title>Checkout</title>
 
@@ -35,7 +34,8 @@ export function CheckoutPage({ cart, loadCart }) {
         <div className="checkout-grid">
           <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart} />
 
-          <PaymentSummary paymentSummary={paymentSummary} />
+          <PaymentSummary paymentSummary={paymentSummary} 
+            loadCart={loadCart}/>
         </div>
       </div>
     </>
