@@ -27,6 +27,21 @@ export function CartItemDetails({ cartItem, loadCart }) {
   const getUpdatedQuantity = (event)=>{
     setUpdatedQuantity(Number(event.target.value));
   }
+  const saveCartItemUsingKey = async(event)=>{
+    console.log(event.key);
+    
+    if (event.key === 'Enter') {
+      setShowUpdate(true);
+      setShowChangedQuantity(false);
+      await axios.put(`/api/cart-items/${cartItem.productId}`,{
+        quantity:updatedQuantity
+      });
+      await loadCart();
+    }else if(event.key === 'Escape'){
+      setShowUpdate(true);
+      setShowChangedQuantity(false);
+    }
+  };
     // console.log('clicked');
     
     // await axios.put(`/api/cart-items/${cartItem.productId}`,{
@@ -57,10 +72,12 @@ export function CartItemDetails({ cartItem, loadCart }) {
           {showChangeQuantity && 
           <>
             <input type="number" className="input-quantity-link" onChange={getUpdatedQuantity}
+            onKeyDown={saveCartItemUsingKey}
             placeholder="insert quantity"
             />
             <span className="update-quantity-link link-primary"
-              onClick={saveCartItem}>
+              onClick={saveCartItem}
+            >
               Save
             </span>
           </>}
